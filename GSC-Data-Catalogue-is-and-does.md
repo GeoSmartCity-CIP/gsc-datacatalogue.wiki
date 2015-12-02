@@ -49,10 +49,8 @@ Depending on the data source, different formats/outputs are usualy available, bu
 **SOS endpoints**:
 - XML (to get entire or subset of dataset in xml format and download it on the user pc)
 
-**Local (user) or remote paths**:
+**Files stored on server (uploaded by user)**:
 - any formats (to get entire predefined dataset in original format and download it on the user pc)
-
-
 
 Once selected the type of data source, the registered user will ask the system to provide the list of available sets of data (datasets): this means that the GSC Data Catalogue should be able to derive the list of:
 - WMS layers (from the GetCapabilities operation)
