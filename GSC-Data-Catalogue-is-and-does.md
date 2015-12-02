@@ -49,7 +49,7 @@ Depending on the data source, different formats/outputs are usualy available, bu
 **SOS endpoints**:
 - XML (to get entire or subset of dataset in xml format and download it on the user pc)
 
-**Local (user) or remote local paths**:
+**Local (user) or remote paths**:
 - any formats (to get entire predefined dataset in original format and download it on the user pc)
 
 
