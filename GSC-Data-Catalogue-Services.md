@@ -20,6 +20,8 @@ For specific JSON required by the service, we show also an example of JSON.
 
 **We want use NO-SQL approach to store our data. If we use only JSON columns and no other info (for example id), we can think to aggregate create and update functions almost use cases because the name is a key for the table.**
 
+**This document is not definitive. The target is to show the basic logic of functions, but these can change.**
+
 # 2 User services
 There is only one organization for user. User can edit only data for a specific organization and do not see other data. Admin can view all data for all organization and edit access permission.
 
