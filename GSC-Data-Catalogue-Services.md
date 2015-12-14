@@ -712,5 +712,5 @@ Response is a JSON with a structure useful to clients:
 **TO DEFINE**
 
 Or a JSON with error status same in other services with parameters:
-•	Status (Error)
-•	Description
+* Status (Error)
+* Description
