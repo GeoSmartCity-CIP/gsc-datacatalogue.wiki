@@ -704,8 +704,8 @@ Response is a JSON with parameters:
 Create a JSON with application structures useful to clients (for example GeoAdmin, CTW5).
 
 Request expected parameters are:
-•	Applicationname
-•	Organization
+* Applicationname
+* Organization
 
 Response is a JSON with a structure useful to clients:
 
