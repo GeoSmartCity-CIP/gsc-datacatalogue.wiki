@@ -106,13 +106,13 @@ Response is a JSON with parameters:
 User can unregister him from the system. Admin can delete an old account.
 
 Request expected parameters are:
-•	Username
-•	Organization
-•	Password (user reinsert the password to confirm his intentions)
+* Username
+* Organization
+* Password (user reinsert the password to confirm his intentions)
 
 Response is a JSON with parameters:
-•	Status (Error, Done)
-•	Description
+* Status (Error, Done)
+* Description
 
 # 3 Organization services
 
