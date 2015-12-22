@@ -18,7 +18,7 @@ For all services, we show only expected parameter not full JSON. Parameters will
 {param1:’’, param2:’’, …}
 For specific JSON required by the service, we show also an example of JSON.
 
-Each service has another request param named 'actionName'. Each service has a different actioN.ame
+The services has another request param named 'actionName'. Each service has a different actioName.
 
 **We want use NO-SQL approach to store our data. If we use only JSON columns and no other info (for example id), we can think to aggregate create and update functions almost use cases because the name is a key for the table.**
 
