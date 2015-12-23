@@ -20,6 +20,8 @@ For specific JSON required by the service, we show also an example of JSON.
 
 The services has another request param named 'actionName'. Each service has a different actioName.
 
+So a common service request will be done by actionName for the service name and json that contains all service params.
+
 **We want use NO-SQL approach to store our data. If we use only JSON columns and no other info (for example id), we can think to aggregate create and update functions almost use cases because the name is a key for the table.**
 
 **This document is not definitive. The target is to show the basic logic of functions, but these can change.**
@@ -29,7 +31,10 @@ There is only one organization for user. User can edit only data for a specific 
 
 ## 2.1  Login
 After three attempts, user is temporary blocked. 
-Request expected parameters are:
+
+actionName: login
+
+Request json expected parameters are:
 * Username
 * Password
 * Organization
@@ -38,7 +43,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 2.2 Register
-Request expected parameters are:
+actionName: reguser
+
+Request json expected parameters are:
 * Email
 * Username
 * Password
@@ -54,8 +61,9 @@ Response is a JSON with parameters:
 **Must we provide user verification? (Verification link in email)**
 
 ## 2.3 Remind password
+actionName: remindpwd
 
-Request expected parameters are:
+Request json expected parameters are:
 * Email
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -64,8 +72,9 @@ Response is a JSON with parameters:
 A mail with user password will be sending to email address.
 
 ## 2.4 Change password
+actionName: changepwd
 
-Request expected parameters are:
+Request json expected parameters are:
 * Username
 * Organization
 * OldPassword
@@ -77,10 +86,11 @@ Response is a JSON with parameters:
 * Description
 
 ## 2.5	Update user profile
-
 Change user data. Cannot be changed Username and password (first is a key for application, the second have a specific service).
 
-Request expected parameters are:
+actionName: updateuser
+
+Request json expected parameters are:
 * Username
 * Email
 * Organization
@@ -91,10 +101,11 @@ Response is a JSON with parameters:
 * Description
 
 ## 2.6	Lock/unlock user (only admin)
-
 Admin can lock/unlock user.
 
-Request expected parameters are:
+actionName: lockuser
+
+Request json expected parameters are:
 * Username
 * Organization
 * Lock (true, false)
@@ -104,10 +115,11 @@ Response is a JSON with parameters:
 * Description
 
 ## 2.7	Unregister/delete (delete only admin)
-
 User can unregister him from the system. Admin can delete an old account.
 
-Request expected parameters are:
+actionName: unreguser
+
+Request json expected parameters are:
 * Username
 * Organization
 * Password (user reinsert the password to confirm his intentions)
@@ -119,8 +131,9 @@ Response is a JSON with parameters:
 # 3 Organization services
 
 ## 3.1	Create
+actionName: createorg
 
-Request expected parameters are:
+Request json expected parameters are:
 * Organizationname
 * Description
 
@@ -129,8 +142,9 @@ Response is a JSON with parameters:
 * Description
 
 ##  3.2	Update
+actionName: updateorg
 
-Request expected parameters are:
+Request json expected parameters are:
 * Organizationname
 * NewOrganizationname
 * Description
@@ -140,8 +154,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 3.3	Delete
+actionName: deleteorg
 
-Request expected parameters are:
+Request json expected parameters are:
 •	Organizationname
 •	Description
 
@@ -150,8 +165,9 @@ Response is a JSON with parameters:
 •	Description
 
 ## 3.4	Search/List
+actionName: listorg
 
-Request expected parameters are:
+Request json expected parameters are:
 * Organizationname (optional, if not present, all Organization are returned, otherwise return all Organization that match substring) 
 
 Response is a JSON with Organization list, each Organization contain also users list:
@@ -164,8 +180,9 @@ Or a JSON with error status same in other services with parameters:
 # 4 Roles services
 
 ## 4.1	Create
+actionName: createrole
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Rolename
 * Organization
 * Description
@@ -175,6 +192,7 @@ Response is a JSON with parameters:
 * Description
 
 ## 4.2	Delete
+actionName: deleterole
 
 Request expected parameters are:
 * Rolename
@@ -185,6 +203,7 @@ Response is a JSON with parameters:
 * Description
 
 ## 4.3	Search/List
+actionName: listrole
 
 Request expected parameters are:
 * Organization
@@ -198,10 +217,11 @@ Or a JSON with error status same in other services with parameters:
 * Description
 
 ## 4.4	Assign/remove users to role (Only admin)
-
 Add or remove user to a role. 
 
-Request expected parameters are:
+actionName: assignrole
+
+Request JSON expected parameters are:
 * Rolename 
 * Organization
 * List of Users
@@ -214,7 +234,6 @@ Response is a JSON with parameters:
 * Description
 
 # 5	Functions services
-
 Functions are all possible elements that can be accessed/limited to user. 
 For examples see or not see a button in a client application, call a specific service etc, admin functionality, etc.
 
@@ -224,8 +243,9 @@ Three possible functions categories: application, data catalogue, layers.
 * Layers functions will be use to access specific action on layer, for example (read, write…)
 
 ## 5.1	Create
+actionName: createfunc
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * FunctionName
 * Organization
 * Type
@@ -236,8 +256,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 5.2	Update
+actionName: updatefunc
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * FunctionName 
 * NewFunctionName (Optional)
 * Organization
@@ -248,8 +269,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 5.3	Delete
+actionName: deletefunc
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * FunctionName 
 * Organization
 
@@ -258,8 +280,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 5.4	Search/List
+actionName: listfunc
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Organization
 * FunctionName (optional, if not present, all functions of organization are returned, otherwise return all functions that match substring)
 
@@ -275,9 +298,11 @@ Or a JSON with error status same in other services with parameters:
 Permissions are the link between roles/user and functions. 
 
 ## 6.1	Assign/remove permission to role/user (Only admin)
-
 Add or remove functions permitted to a role or user.
-Request expected parameters are:
+
+actionName: assignperm
+
+Request JSON expected parameters are:
 * Name (username or rolename)
 * Organization
 * Type (role,user)
@@ -291,8 +316,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 6.2	List permission for role/user
+actionName: listperm
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Name (username or rolename)
 * Organization
 * Type (role,user)
@@ -320,8 +346,9 @@ When a user creates a datasource, this takes same organization of user.
 **How we use metadata files? When?**
 
 ## 7.1	Create
+actionName: createdatasrc
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Datasourcename
 * Organization
 * Type (Oracle, Postgis, WMS, …)
@@ -339,6 +366,7 @@ Response is a JSON with parameters:
 * Description
 
 ## 7.2	Update
+actionName: updatedatasrc
 
 Request expected parameters are:
 * Datasourcename
@@ -359,8 +387,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 7.3	Delete
+actionName: deletedatasrc
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Datasourcename
 * Organization
 
@@ -370,8 +399,9 @@ Response is a JSON with parameters:
 
 
 ## 7.4	Search/List 
+actionName: listdatasrc
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Organization
 * Datasourcename (optional, if not present, all datasource are returned, otherwise return all datasource that match substring)
 * Detail (true,false. If true all datasource data will be return) 
@@ -386,10 +416,11 @@ Or a JSON with error status same in other services with parameters:
 * Description
 
 ## 7.5	Upload 
-
 Upload the file in a specific path of remote server
 
-Request expected parameters are:
+actionName: uploadfile
+
+Request JSON expected parameters are:
 * Filename
 * RemotePath
 * File
@@ -399,10 +430,11 @@ Response is a JSON with parameters:
 * Description
 
 ## 7.6	Publish on CKAN
-
 For some type of datasource it’s possible publish it on CKAN.
 
-Request expected parameters are:
+actionName: pubtockan
+
+Request JSON expected parameters are:
 * Datasourcename
 * Type (Oracle, Postgis, WMS, …)
 * Description
@@ -420,11 +452,12 @@ Response is a JSON with parameters:
 * Description
 
 ## 7.7	Data origin list 
-
 Similar to getCapabilities of WMS service. 
 Return all data usable to create dataset from datasource (for example the list of shapefiles of our filesystem dir, or a tables list for a database).
 
-Request expected parameters are:
+actionName: listdataorigin
+
+Request JSON expected parameters are:
 * Datasourcename
 
 Response is a JSON with data origin list:
@@ -439,8 +472,9 @@ Or a JSON with error status same in other services with parameters:
 For remote data, a Cron service will be update data, downloading files in our filesystem.
 
 ## 8.1	Create
+actionName: createdataset
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Datasetname
 * Organization
 * RealName (filename, etc)
@@ -454,8 +488,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 8.2	Update
+actionName: updatedataset
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Datasetname
 * NewDatasetname (optional)
 * Organization
@@ -470,8 +505,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 8.3	Delete
+actionName: deletedataset
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Datasetname
 * Organization
 
@@ -480,8 +516,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 8.4	Search/List
+actionName: listdataset
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Organization
 * Datasetname (optional, if not present, all dataset of organization are returned, otherwise return all dataset that match substring) 
 
@@ -493,10 +530,11 @@ Or a JSON with error status same in other services with parameters:
 * Description
 
 ## 8.5	Single dataset columns list
-
 This function lists all dataset columns.
 
-Request expected parameters are:
+actionName: listcols
+
+Request JSON expected parameters are:
 * Datasetname 
 * Organization
 
@@ -508,10 +546,11 @@ Or a JSON with error status same in other services with parameters:
 * Description
 
 ## 8.6	Update single dataset columns metadata (visibility, alias)
-
 Update columns metadata for a single dataset.
 
-Request expected parameters are:
+actionName: updcolsmetadata
+
+Request JSON expected parameters are:
 * Datasetname 
 * Organization
 * List of columns with type,alias and visibility
@@ -521,10 +560,11 @@ Response is a JSON with parameters:
 * Description
 
 ## 8.7	Create/Update Cron download service
-
 Create a Cron service to download data from datasource for specific dataset
 
-Request expected parameters are:
+actionName: createcron
+
+Request JSON expected parameters are:
 * Datasetname
 * Organization
 
@@ -537,8 +577,9 @@ Response is a JSON with parameters:
 **Geoserver workspace will be not set on layers, we will use application name to create workspaces and layers inserted in it. A specific section will manage the groups.**
 
 ## 9.1	Create 
+actionName: createlyr
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Layername
 * Organization
 * Datasetname
@@ -550,8 +591,9 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 9.2	Update
+actionName: updatelyr
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Layername
 * NewLayername
 * Organization
@@ -563,6 +605,7 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 9.3	Delete
+actionName: deletelyr
 
 Request expected parameters are:
 * Layername
@@ -572,8 +615,9 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 9.4	Search/List
+actionName: listlyr
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Organization
 * Layername (optional, if not present, all layers are returned, otherwise return all layers that match substring) 
 
@@ -589,8 +633,9 @@ Or a JSON with error status same in other services with parameters:
 Logical groups of layers. Used by client application and Geoserver.
 
 ## 10.1	Create
+actionName: creategrp
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Groupname
 * Organization
 * Description
@@ -599,8 +644,9 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 10.2	Assign layers to group
-
 Add or remove layers to a group. 
+
+actionName: assignlyr
 
 Request expected parameters are:
 * Groupname 
@@ -615,8 +661,9 @@ Response is a JSON with parameters:
 * Description
 
 ## 10.3	Delete
+actionName: deletegrp
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Groupname
 * Organization
 
@@ -624,8 +671,9 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 10.4	Search/List
+actionName: listgrp
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Organization
 * Groupname (optional, if not present, all groups are returned, otherwise return all groups that match substring) 
 
@@ -641,6 +689,7 @@ Or a JSON with error status same in other services with parameters:
 Application is an aggregation of groups and layers useful to show this data with a specific logic to the clients.
 
 ## 11.1	Create
+actionName: createapp
 
 Request expected parameters are:
 * Applicationname
@@ -651,10 +700,11 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 11.2	Update/Assign layers/group to application
-
 Add or remove layers to a group. 
 
-Request expected parameters are:
+actionName: assigntoapp
+
+Request JSON expected parameters are:
 * Applicationname
 * NewApplicationname (optional)
 * Organization
@@ -669,6 +719,7 @@ Response is a JSON with parameters:
 * Description
 
 ## 11.3	Delete
+actionName: deleteapp
 
 Request expected parameters are:
 * Applicationname
@@ -678,8 +729,9 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 11.4	Search/List
+actionName: listapp
 
-Request expected parameters are:
+Request JSON expected parameters are:
 * Organization
 * Applicationname (optional, if not present, all applications are returned, otherwise return all applications that match substring) 
 
@@ -691,10 +743,11 @@ Or a JSON with error status same in other services with parameters:
 * Description
 
 ## 11.5	Publish on Geoserver
-
 Create all necessary structures on Geoserver (workspaces, datastores, layers, group layers).
 
-Request expected parameters are:
+actionName: pubongeoserver
+
+Request JSON expected parameters are:
 * Applicationname
 * Organization
 
@@ -702,10 +755,11 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 11.6	GetConfiguration
-
 Create a JSON with application structures useful to clients (for example GeoAdmin, CTW5).
 
-Request expected parameters are:
+actionName: getconfiguration
+
+Request JSON  expected parameters are:
 * Applicationname
 * Organization
 
