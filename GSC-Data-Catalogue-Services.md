@@ -41,6 +41,7 @@ Request json expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 2.2 Register
 actionName: reguser
@@ -57,6 +58,7 @@ Normal user must insert organization name
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 **Must we provide user verification? (Verification link in email)**
 
@@ -68,6 +70,7 @@ Request json expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 A mail with user password will be sending to email address.
 
@@ -84,6 +87,7 @@ Request json expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 2.5	Update user profile
 Change user data. Cannot be changed Username and password (first is a key for application, the second have a specific service).
@@ -99,6 +103,7 @@ Request json expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 2.6	Lock/unlock user (only admin)
 Admin can lock/unlock user.
@@ -113,6 +118,7 @@ Request json expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 2.7	Unregister/delete (delete only admin)
 User can unregister him from the system. Admin can delete an old account.
@@ -127,6 +133,7 @@ Request json expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 # 3 Organization services
 
@@ -139,30 +146,33 @@ Request json expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Id
 * Description
+* Request
 
 ##  3.2	Update
 actionName: updateorg
 
 Request json expected parameters are:
+* IdOrganization
 * Organizationname
-* NewOrganizationname
 * Description
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 3.3	Delete
 actionName: deleteorg
 
 Request json expected parameters are:
-•	Organizationname
-•	Description
+* IdOrganization
 
 Response is a JSON with parameters:
-•	Status (Error, Done)
-•	Description
+* Status (Error, Done)
+* Description
+* Request
 
 ## 3.4	Search/List
 actionName: listorg
@@ -171,11 +181,12 @@ Request json expected parameters are:
 * Organizationname (optional, if not present, all Organization are returned, otherwise return all Organization that match substring) 
 
 Response is a JSON with Organization list, each Organization contain also users list:
-{organizations:[{name:value,description:value},{name:value,description:value}….]}
+{organizations:[{id:value,name:value,description:value},{id:value,name:value,description:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 # 4 Roles services
 
@@ -189,14 +200,15 @@ Request JSON expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Id
 * Description
+* Request
 
 ## 4.2	Delete
 actionName: deleterole
 
 Request expected parameters are:
-* Rolename
-* Organization
+* IdRole
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -207,14 +219,15 @@ actionName: listrole
 
 Request expected parameters are:
 * Organization
-* Rolename (optional, if not present, all Roles of organization are returned, otherwise return all Roles that match substring) 
+* Rolename (optional, if not present, all Roles of organization are returned, otherwise return all Roles that match substring rolename) 
 
 Response is a JSON with Roles list, each Role contain also users list:
-{roles:[{name:value,description:value,users:[{username:value},{username:value}]},{name:value,description:value,users:[]},{name:value,description:value,users:[{username:value}]}….]}
+{roles:[{idrole:value,name:value,description:value,users:[{iduser:value,username:value},{iduser:value,username:value}]},{idrole:value,name:value,description:value,users:[]},{idrole:value,name:value,description:value,users:[{iduser:value,username:value}]}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 ## 4.4	Assign/remove users to role (Only admin)
 Add or remove user to a role. 
@@ -222,16 +235,16 @@ Add or remove user to a role.
 actionName: assignrole
 
 Request JSON expected parameters are:
-* Rolename 
-* Organization
-* List of Users
+* IdRole 
+* List of Users that contains iduser
 
 For example:
-{rolename:value,users:[{username:value},{username:value}…]}
+{idrole:value,users:[{iduser:value},{iduser:value}…]}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 # 5	Functions services
 Functions are all possible elements that can be accessed/limited to user. 
@@ -253,31 +266,35 @@ Request JSON expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Id
 * Description
+* Request
 
 ## 5.2	Update
 actionName: updatefunc
 
 Request JSON expected parameters are:
-* FunctionName 
-* NewFunctionName (Optional)
+* IdFunction 
+* FunctionName
 * Organization
 * Type
 * Description
+
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 5.3	Delete
 actionName: deletefunc
 
 Request JSON expected parameters are:
-* FunctionName 
-* Organization
+* IdFunction
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 5.4	Search/List
 actionName: listfunc
@@ -287,48 +304,46 @@ Request JSON expected parameters are:
 * FunctionName (optional, if not present, all functions of organization are returned, otherwise return all functions that match substring)
 
 Response is a JSON with functions list:
-{functions:[{name:value,description:value},{name:value,description:value},{name:value,description:value}….]}
+{functions:[{idfunction:value,name:value,description:value},{idfunction:value,name:value,description:value},{idfunction:value,name:value,description:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 # 6 Permissions services
 
-Permissions are the link between roles/user and functions. 
+Permissions are the link between roles and functions. 
 
-## 6.1	Assign/remove permission to role/user (Only admin)
-Add or remove functions permitted to a role or user.
+## 6.1	Assign/remove permission to role (Only admin)
+Add or remove functions permitted to a role.
 
 actionName: assignperm
 
 Request JSON expected parameters are:
-* Name (username or rolename)
-* Organization
-* Type (role,user)
-* Functionname
-* Layername (optional)
+* IdRole
+* functions that contains iFunction and idLayer (optional)
 
 For example:
-{name:value,organization:value,type:value,functions:[{funtionname:value},{funtionname:value,layername:value}…]}
+{idrole:value,name:value,functions:[{idfunction:value},{idfunction:value,idlayer:value}…]}
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
-## 6.2	List permission for role/user
+## 6.2	List permission for role
 actionName: listperm
 
 Request JSON expected parameters are:
-* Name (username or rolename)
-* Organization
-* Type (role,user)
+* idRole
 
 Response is a JSON with functions list and where is present also layername:
-{functions:[{name:value,description:value},{name:value,description:value },{name:value,description:value,layername:value}….]}
+{functions:[{idfunction:value,name:value,description:value},{idfunction:value,name:value,description:value },{idfunction:value,name:value,description:value,idlayer:value,layername:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 # 7 Datasource services
 
@@ -363,14 +378,16 @@ Request JSON expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Id
 * Description
+* Request
 
 ## 7.2	Update
 actionName: updatedatasrc
 
 Request expected parameters are:
+* IdDatasource
 * Datasourcename
-* Newdatasourcename (optional)
 * Organization
 * Type (Oracle, Postgis, WMS, …)
 * Description
@@ -385,35 +402,37 @@ Request expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 7.3	Delete
 actionName: deletedatasrc
 
 Request JSON expected parameters are:
-* Datasourcename
-* Organization
+* IdDatasource
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
-
+* Request
 
 ## 7.4	Search/List 
 actionName: listdatasrc
 
 Request JSON expected parameters are:
-* Organization
+* Organization (optional, use it only when we search for datasource name)
 * Datasourcename (optional, if not present, all datasource are returned, otherwise return all datasource that match substring)
 * Detail (true,false. If true all datasource data will be return) 
+* IdDatasource (optional, use it instead of previous three params to identify a single datasource)
 
 Response is a JSON with datasource list with full data if detail true:
-{datasource:[{name:value,type:value,description:value,updated:value,path:value},{name:value,type:value,description:value,updated:value,url:value,username:value,}….]}
+{datasource:[{iddatasource:value,name:value,type:value,description:value,updated:value,path:value},{iddatasource:value,name:value,type:value,description:value,updated:value,url:value,username:value,}….]}
 Or a JSON with datasource list with limited data if detail false:
-{datasource:[{name:value,type:value},{name:value,type:value}….]}
+{datasource:[{iddatasource:value,name:value},{iddatasource:value,name:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 ## 7.5	Upload 
 Upload the file in a specific path of remote server
@@ -428,6 +447,7 @@ Request JSON expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 7.6	Publish on CKAN
 For some type of datasource it’s possible publish it on CKAN.
@@ -435,7 +455,7 @@ For some type of datasource it’s possible publish it on CKAN.
 actionName: pubtockan
 
 Request JSON expected parameters are:
-* Datasourcename
+* IdDatasource
 * Type (Oracle, Postgis, WMS, …)
 * Description
 * Updated (date type)
@@ -450,6 +470,7 @@ Request JSON expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 7.7	Data origin list 
 Similar to getCapabilities of WMS service. 
@@ -458,7 +479,7 @@ Return all data usable to create dataset from datasource (for example the list o
 actionName: listdataorigin
 
 Request JSON expected parameters are:
-* Datasourcename
+* IdDatasource
 
 Response is a JSON with data origin list:
 {dataorigin:[{name:value,path:value},{name:value,path:value}….]}
@@ -466,6 +487,7 @@ Response is a JSON with data origin list:
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 # 8 Dataset services
 
