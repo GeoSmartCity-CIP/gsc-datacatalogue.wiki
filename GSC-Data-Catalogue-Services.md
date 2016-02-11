@@ -497,9 +497,8 @@ actionName: createdataset
 
 Request JSON expected parameters are:
 * Datasetname
-* Organization
 * RealName (filename, etc)
-* Datasourcename
+* IdDatasource
 * Description
 * ToBeIngested (optional)
 * RefreshInterval (optional)
@@ -516,9 +515,8 @@ actionName: updatedataset
 Request JSON expected parameters are:
 * IdDataset
 * Datasetname
-* Organization
 * RealName (filename, etc)
-* Datasourcename
+* IdDatasource
 * Description
 * ToBeIngested (optional)
 * RefreshInterval (optional)
