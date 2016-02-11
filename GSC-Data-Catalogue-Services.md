@@ -507,14 +507,16 @@ Request JSON expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Id
 * Description
+* Request
 
 ## 8.2	Update
 actionName: updatedataset
 
 Request JSON expected parameters are:
+* IdDataset
 * Datasetname
-* NewDatasetname (optional)
 * Organization
 * RealName (filename, etc)
 * Datasourcename
@@ -525,31 +527,34 @@ Request JSON expected parameters are:
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 8.3	Delete
 actionName: deletedataset
 
 Request JSON expected parameters are:
-* Datasetname
-* Organization
+* IdDataset
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 8.4	Search/List
 actionName: listdataset
 
 Request JSON expected parameters are:
-* Organization
-* Datasetname (optional, if not present, all dataset of organization are returned, otherwise return all dataset that match substring) 
+* IdDatasource (optional)
+* Datasetname (optional, if not present, all dataset of datasource are returned, otherwise return all dataset that match substring) 
+* IdDataset (optional, use this instead of previous params to search dataset by id)
 
 Response is a JSON with dataset list:
-{dataset:[{name:value,realname:value,datasourcename:value,description:value,tobeingested:value,refreshinterval:value},{name:value,realname:value,datasourcename:value,description:value}….]}
+{dataset:[{iddataset:valuename:value,realname:value,datasourcename:value,description:value,tobeingested:value,refreshinterval:value},{iddataset:valuename:value,realname:value,datasourcename:value,description:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 ## 8.5	Single dataset columns list
 This function lists all dataset columns.
@@ -557,8 +562,7 @@ This function lists all dataset columns.
 actionName: listcols
 
 Request JSON expected parameters are:
-* Datasetname 
-* Organization
+* IdDataset 
 
 Response is a JSON with dataset column list:
 {columns:[{name:value,type:value,alias:value,visibility:value},{name:value,type:value,alias:value,visibility:value}….]}
@@ -566,6 +570,7 @@ Response is a JSON with dataset column list:
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 ## 8.6	Update single dataset columns metadata (visibility, alias)
 Update columns metadata for a single dataset.
@@ -573,13 +578,13 @@ Update columns metadata for a single dataset.
 actionName: updcolsmetadata
 
 Request JSON expected parameters are:
-* Datasetname 
-* Organization
+* IdDataset
 * List of columns with type,alias and visibility
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 8.7	Create/Update Cron download service
 Create a Cron service to download data from datasource for specific dataset
@@ -587,12 +592,12 @@ Create a Cron service to download data from datasource for specific dataset
 actionName: createcron
 
 Request JSON expected parameters are:
-* Datasetname
-* Organization
+* IdDataset
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 # 9 Layer services
 
@@ -611,13 +616,16 @@ Request JSON expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Id
+* Description
+* Request
 
 ## 9.2	Update
 actionName: updatelyr
 
 Request JSON expected parameters are:
+* IdLayer
 * Layername
-* NewLayername
 * Organization
 * Datasetname
 * Description
@@ -625,30 +633,35 @@ Request JSON expected parameters are:
 * SLD (optional)
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Description
+* Request
 
 ## 9.3	Delete
 actionName: deletelyr
 
 Request expected parameters are:
-* Layername
-* Organization
+* IdLayer
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Description
+* Request
 
 ## 9.4	Search/List
 actionName: listlyr
 
 Request JSON expected parameters are:
-* Organization
+* Organization (optional)
 * Layername (optional, if not present, all layers are returned, otherwise return all layers that match substring) 
+* IdLayer (optiona, use this instead o previous params to search layer by id)
 
 Response is a JSON with layers list:
-{layers:[{name:value,datasetname:value,description:value,metadata:value,sld:value},{name:value,datasetname:value,description:value,metadata:value,sld:value}….]}
+{layers:[{idlayer:value,name:value,iddataset:value,datasetname:value,description:value,metadata:value,sld:value},{idlayer:value,name:value,iddataset:value,datasetname:value,description:value,metadata:value,sld:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 # 10 Group layer services
 
@@ -664,6 +677,8 @@ Request JSON expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Description
+* Request
 
 ## 10.2	Assign layers to group
 Add or remove layers to a group. 
@@ -671,40 +686,43 @@ Add or remove layers to a group.
 actionName: assignlyr
 
 Request expected parameters are:
-* Groupname 
-* Organization
+* IdGroup
 * List of layers
 
 For example:
-{groupname:value,layers:[{layername:value},{layername:value}…]}
+{idGroup:value,layers:[{idlayer:value},{idlayer:value}…]}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 10.3	Delete
 actionName: deletegrp
 
 Request JSON expected parameters are:
-* Groupname
-* Organization
+* IdGroup
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Description
+* Request
 
 ## 10.4	Search/List
 actionName: listgrp
 
 Request JSON expected parameters are:
-* Organization
+* Organization (optional)
 * Groupname (optional, if not present, all groups are returned, otherwise return all groups that match substring) 
+* IdGroup (optional, use this instead previous params to search group by id)
 
 Response is a JSON with groups list:
-{groups:[{groupname:value,layers:[{layername:value},{layername:value}…]},{groupname:value,layers:[{layername:value},{layername:value}…]}….]}
+{groups:[{idgroup:value,groupname:value,layers:[{idlayer:value,layername:value},{idlayer:value,layername:value}…]},{idgroup:value,groupname:value,layers:[{idlayer:value,layername:value},{idlayer:value,layername:value}…]}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 # 11 Application services
 
@@ -720,6 +738,9 @@ Request expected parameters are:
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Id
+* Description
+* Request
 
 ## 11.2	Update/Assign layers/group to application
 Add or remove layers to a group. 
@@ -727,42 +748,46 @@ Add or remove layers to a group.
 actionName: assigntoapp
 
 Request JSON expected parameters are:
+* IdApplication
 * Applicationname
-* NewApplicationname (optional)
 * Organization
 * List of layers
 * List of groups
 
 For example:
-{applicationname:value,layers:[{layername:value},{layername:value}…],groups:[{groupname:value},{groupname:value}…]}
+{idapplication:value,applicationname:value,layers:[{idlayer:value},{idlayer:value}…],groups:[{idgroup:value},{idgroup:value}…]}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Request
 
 ## 11.3	Delete
 actionName: deleteapp
 
 Request expected parameters are:
-* Applicationname
-* Organization
+* IdApplication
 
 Response is a JSON with parameters:
 * Status (Error, Done)
+* Description
+* Request
 
 ## 11.4	Search/List
 actionName: listapp
 
 Request JSON expected parameters are:
-* Organization
+* Organization (optional)
 * Applicationname (optional, if not present, all applications are returned, otherwise return all applications that match substring) 
+* IdApplication (optional, use this instead of previous params to search application by id)
 
 Response is a JSON with applications list:
-{applications:[{applicationname:value,layers:[{layername:value},{layername:value}…],groups:[{groupname:value},{groupname:value}…]},{applicationname:value,layers:[{layername:value},{layername:value}…],groups:[{groupname:value},{groupname:value}…]}….]}
+{applications:[{idapplication:value,applicationname:value,layers:[{idlayer:value,layername:value},{idlayer:value,layername:value}…],groups:[{idgroup:value,groupname:value},{idgroup:value,groupname:value}…]},{idapplication:value,applicationname:value,layers:[{idlayer:value,layername:value},{idlayer:valure,layername:value}…],groups:[{idgroup:value,groupname:value},{idgroup:value,groupname:value}…]}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
 
 ## 11.5	Publish on Geoserver
 Create all necessary structures on Geoserver (workspaces, datastores, layers, group layers).
@@ -770,8 +795,7 @@ Create all necessary structures on Geoserver (workspaces, datastores, layers, gr
 actionName: pubongeoserver
 
 Request JSON expected parameters are:
-* Applicationname
-* Organization
+* IdApplication
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -782,8 +806,7 @@ Create a JSON with application structures useful to clients (for example GeoAdmi
 actionName: getconfiguration
 
 Request JSON  expected parameters are:
-* Applicationname
-* Organization
+* IdApplication
 
 Response is a JSON with a structure useful to clients:
 
@@ -792,3 +815,4 @@ Response is a JSON with a structure useful to clients:
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
 * Description
+* Request
