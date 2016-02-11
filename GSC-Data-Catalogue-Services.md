@@ -650,7 +650,7 @@ Response is a JSON with parameters:
 actionName: listlyr
 
 Request JSON expected parameters are:
-* Organization (optional)
+* IdDataset (optional)
 * Layername (optional, if not present, all layers are returned, otherwise return all layers that match substring) 
 * IdLayer (optiona, use this instead o previous params to search layer by id)
 
