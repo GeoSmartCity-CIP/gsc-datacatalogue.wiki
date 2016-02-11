@@ -605,8 +605,7 @@ actionName: createlyr
 
 Request JSON expected parameters are:
 * Layername
-* Organization
-* Datasetname
+* IdDataset
 * Description
 * MetadataFile (optional)
 * SLD (optional)
@@ -623,8 +622,7 @@ actionName: updatelyr
 Request JSON expected parameters are:
 * IdLayer
 * Layername
-* Organization
-* Datasetname
+* IdDataset
 * Description
 * MetadataFile (optional)
 * SLD (optional)
