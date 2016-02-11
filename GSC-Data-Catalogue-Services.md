@@ -155,7 +155,6 @@ actionName: updateorg
 
 Request json expected parameters are:
 * IdOrganization
-* Organizationname
 * Description
 
 Response is a JSON with parameters:
