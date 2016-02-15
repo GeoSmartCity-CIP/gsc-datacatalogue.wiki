@@ -30,7 +30,7 @@ So a common service request will be done by actionName for the service name and 
 There is only one organization for user. User can edit only data for a specific organization and do not see other data. Admin can view all data for all organization and edit access permission.
 
 ## 2.1  Login
-After three attempts, user is temporary blocked. 
+After three wrong attempts, user is temporary blocked. 
 
 actionName: login
 
@@ -38,6 +38,7 @@ Request json expected parameters are:
 * Username
 * Password
 * Organization
+
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
@@ -54,7 +55,8 @@ Request json expected parameters are:
 * Organization (not used by admin users)
 * …
 
-Normal user must insert organization name
+Normal user must insert organization name.
+
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
