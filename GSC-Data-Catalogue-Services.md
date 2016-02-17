@@ -45,6 +45,8 @@ Response is a JSON with parameters:
 * Request
 
 ## 2.2 Register
+Service register a new user with the specified data, and send a verification e-mail to the address specified. Errors on e-mail sending are not blocking for user registration, but the e-mail is considered "not verified" (see "Remind password" service)
+
 actionName: reguser
 
 Request json expected parameters are:
@@ -52,29 +54,28 @@ Request json expected parameters are:
 * Username
 * Password
 * ConfirmPassword
-* Organization (not used by admin users)
+* Organization (optional for admin users)
 * …
-
-Normal user must insert organization name.
 
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
 * Request
 
-**Must we provide user verification? (Verification link in email)**
-
 ## 2.3 Remind password
+Service generates a new random user password (UUID ?) and sends it by e-mail to the e-mail address (if verified) of the user specified by username. If e-mail address is not verified service response is Error.
+
 actionName: remindpwd
 
 Request json expected parameters are:
-* Email
+* Username
+
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
 * Request
 
-A mail with user password will be sending to email address.
+A mail with user password will be sending to e-mail address.
 
 ## 2.4 Change password
 actionName: changepwd
