@@ -30,14 +30,14 @@ So a common service request will be done by actionName for the service name and 
 There is only one organization for user. User can edit only data for a specific organization and do not see other data. Admin can view all data for all organization and edit access permission.
 
 ## 2.1  Login
-After three wrong attempts, user is temporary blocked. 
+After three wrong attempts, user is temporary blocked.
 
 actionName: login
 
 Request json expected parameters are:
 * Username
 * Password
-* Organization
+* Organization (could be useless)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -45,7 +45,8 @@ Response is a JSON with parameters:
 * Request
 
 ## 2.2 Register
-Service register a new user with the specified data, and send a verification e-mail to the address specified. Errors on e-mail sending are not blocking for user registration, but the e-mail is considered "not verified" (see "Remind password" service)
+Service registers a new user with the specified data, and sends a verification e-mail to the address specified, reporting a verification UUID. Errors on e-mail sending are not blocking for user registration, but the e-mail is considered "not verified" (see "Remind password" service).
+Password verification must be always possible: generated UUID must be saved in database.
 
 actionName: reguser
 
@@ -63,7 +64,7 @@ Response is a JSON with parameters:
 * Request
 
 ## 2.3 Remind password
-Service generates a new random user password (UUID ?) and sends it by e-mail to the e-mail address (if verified) of the user specified by username. If e-mail address is not verified service response is Error.
+Service generates a new random user password (UUID ??) and sends it by e-mail to the e-mail address (if verified) of the user specified by username. If e-mail address is not verified service response is Error.
 
 actionName: remindpwd
 
@@ -75,14 +76,12 @@ Response is a JSON with parameters:
 * Description
 * Request
 
-A mail with user password will be sending to e-mail address.
-
 ## 2.4 Change password
 actionName: changepwd
 
 Request json expected parameters are:
 * Username
-* Organization
+* Organization (could be useless)
 * OldPassword
 * NewPassword
 * ConfirmNewPassword
@@ -93,7 +92,7 @@ Response is a JSON with parameters:
 * Request
 
 ## 2.5	Update user profile
-Change user data. Cannot be changed Username and password (first is a key for application, the second have a specific service).
+Change user data. Username and password cannot be changed: username is a key for application; password renewal must be done with "Change password" service.
 
 actionName: updateuser
 
