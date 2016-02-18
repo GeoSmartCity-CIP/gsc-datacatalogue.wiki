@@ -68,7 +68,7 @@ Response is a JSON with parameters:
 ## 2.3 Remind password
 Service generates a new random user password (UUID ??) and sends it to the e-mail address specified (Email), if present and valid.
 If no Email is specified, the e-mail address registered for the user will be used, if present and verified.
-If no one e-mail address is valid service response is Error.
+If no valid e-mail address is available, service response is Error.
 
 actionName: remindpwd
 
@@ -97,7 +97,7 @@ Response is a JSON with parameters:
 * Request
 
 ## 2.5	Update user profile
-Change user data. Username and password cannot be changed: username is a key for application; password renewal must be done with "Change password" service.
+Change user data. Username and password cannot be changed: username is a key for the application; password renewal must be done with "Change password" service.
 
 actionName: updateuser
 
