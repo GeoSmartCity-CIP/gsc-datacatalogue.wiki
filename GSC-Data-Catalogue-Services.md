@@ -37,7 +37,7 @@ actionName: login
 Request json expected parameters are:
 * Username
 * Password
-* Organization (could be useless)
+* Organization
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -66,14 +66,15 @@ Response is a JSON with parameters:
 * Request
 
 ## 2.3 Remind password
-Service generates a new random user password (UUID ??) and sends it to the e-mail address specified (Email), if present and valid.
-If no Email is specified, the e-mail address registered for the user will be used, if present and verified.
-If no valid e-mail address is available, service response is Error.
+Service generates a new random user password and sends it to the e-mail address.
+The user could choose between username or email to get a new password.
+If Email is specified, this will be used.
+If username is specified, the e-mail address registered for the user will be used.
 
 actionName: remindpwd
 
 Request json expected parameters are:
-* Username
+* Username (optional)
 * Email (optional)
 
 Response is a JSON with parameters:
@@ -86,7 +87,7 @@ actionName: changepwd
 
 Request json expected parameters are:
 * Username
-* Organization (could be useless)
+* Organization
 * OldPassword
 * NewPassword
 * ConfirmNewPassword
