@@ -554,7 +554,7 @@ Request JSON expected parameters are:
 * IdDataset (optional, use this instead of previous params to search dataset by id)
 
 Response is a JSON with dataset list:
-{dataset:[{iddataset:valuename:value,realname:value,datasourcename:value,description:value,tobeingested:value,refreshinterval:value},{iddataset:valuename:value,realname:value,datasourcename:value,description:value}….]}
+{dataset:[{iddataset:valuename:value,realname:value,iddatasource:value,datasourcename:value,description:value,tobeingested:value,refreshinterval:value},{iddataset:valuename:value,realname:value,iddatasource:value,datasourcename:value,description:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
