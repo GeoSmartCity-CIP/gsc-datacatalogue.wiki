@@ -426,9 +426,9 @@ Response is a JSON with parameters:
 actionName: listdatasrc
 
 Request JSON expected parameters are:
-* Organization (optional, use it only when we search for datasource name)
+* Organization (optional, use it only when we search for datasource name.)
 * Datasourcename (optional, if not present, all datasource are returned, otherwise return all datasource that match substring)
-* Detail (true,false. If true all datasource data will be return) 
+* Detail (optional, true,false. If true all datasource data will be return. If omitted, default value will be false) 
 * IdDatasource (optional, use it instead of previous three params to identify a single datasource)
 
 Response is a JSON with datasource list with full data if detail true:
