@@ -2,17 +2,19 @@
 This document lists the services to create and show the JSON used for request and response.
 Each paragraph describes a specific set of services.
 
+Services in **bold** have been already completed and ready to be integrated.
+
 The sets of services are:
 * User services
 * Organization services 
 * Roles services 
 * Functions services
 * Permissions services
-* Datasource services 
-* Dataset services 
-* Layer services 
-* Group layer services 
-* Application services 
+* **Datasource services** 
+* **Dataset services** 
+* **Layer services** 
+* **Group layer services**
+* **Application services** 
 
 For all services, we show only expected parameter not full JSON. Parameters will be translate in JSON as:
 {param1:’’, param2:’’, …}
