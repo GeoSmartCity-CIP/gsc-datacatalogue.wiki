@@ -154,6 +154,7 @@ The service extracts both, and checks whether a row with that id exists in the u
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+
 # 3 Organization services
 
 ## 3.1	Create
