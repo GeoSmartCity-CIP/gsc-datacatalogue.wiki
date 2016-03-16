@@ -59,7 +59,7 @@ Request json expected parameters are:
 * Username
 * Password
 * ConfirmPassword
-* Organization (optional for admin users)
+* List of Organizations for example organizations:[{id:value},{id:value...}] (empty for admin users) 
 * …
 
 Response is a JSON with parameters:
@@ -107,7 +107,7 @@ actionName: updateuser
 Request json expected parameters are:
 * Username
 * Email
-* Organization
+* List of Organizations for example organizations:[{id:value},{id:value...}] (empty for admin users) 
 * …
 
 Response is a JSON with parameters:
@@ -512,6 +512,7 @@ Request JSON expected parameters are:
 * Description
 * ToBeIngested (optional)
 * RefreshInterval (optional)
+* Url (optional)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -530,6 +531,7 @@ Request JSON expected parameters are:
 * Description
 * ToBeIngested (optional)
 * RefreshInterval (optional)
+* Url (optional)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -556,7 +558,7 @@ Request JSON expected parameters are:
 * IdDataset (optional, use this instead of previous params to search dataset by id)
 
 Response is a JSON with dataset list:
-{dataset:[{iddataset:valuename:value,realname:value,iddatasource:value,datasourcename:value,description:value,tobeingested:value,refreshinterval:value},{iddataset:valuename:value,realname:value,iddatasource:value,datasourcename:value,description:value}….]}
+{dataset:[{iddataset:valuename:value,realname:value,iddatasource:value,datasourcename:value,description:value,tobeingested:value,refreshinterval:value,url:value},{iddataset:valuename:value,realname:value,iddatasource:value,datasourcename:value,description:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
