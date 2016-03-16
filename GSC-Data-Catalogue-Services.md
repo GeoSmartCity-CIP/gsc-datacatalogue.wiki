@@ -39,7 +39,7 @@ actionName: login
 Request json expected parameters are:
 * Username
 * Password
-* Organization
+* Organization (optional for administrator)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
