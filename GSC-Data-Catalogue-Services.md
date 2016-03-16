@@ -41,9 +41,19 @@ Request json expected parameters are:
 * Password
 * Organization (optional for administrator)
 
+
+Response is a JSON with user detail (organizations, roles and functions list):
+{organizations:[{id:value},{id:value}..], roles:[{id:value,functions:[{id:value},..]}}
+
+Or a JSON with error status same in other services with parameters:
+* Status (Error)
+* Description
+* Request
+
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
+* Pr
 * Request
 
 ## 2.2 Register
