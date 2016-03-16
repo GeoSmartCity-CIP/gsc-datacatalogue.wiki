@@ -145,6 +145,15 @@ Response is a JSON with parameters:
 * Description
 * Request
 
+## 2.8	Verify mail
+
+After the registration mail has been sent to the provided address users should click on the recieved link.
+Once they do the verify mail service is called. The url contains parameters about the userId and a UUID.
+The service extracts both, and checks whether a row with that id exists in the user table, and if the UUID matches the UUID value in the json column of that row. If it does json status value for that row becomes 'verified' and the UUID is deleted. The user is therefore fully registered.
+
+Response is a JSON with parameters:
+* Status (Error, Done)
+* Description
 # 3 Organization services
 
 ## 3.1	Create
