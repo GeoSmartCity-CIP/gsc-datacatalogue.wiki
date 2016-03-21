@@ -98,7 +98,6 @@ actionName: changepwd
 
 Request json expected parameters are:
 * Username
-* Organization
 * OldPassword
 * NewPassword
 * ConfirmNewPassword
@@ -131,7 +130,6 @@ actionName: lockuser
 
 Request json expected parameters are:
 * Username
-* Organization
 * Lock (true, false)
 
 Response is a JSON with parameters:
@@ -146,8 +144,7 @@ actionName: unreguser
 
 Request json expected parameters are:
 * Username
-* Organization
-* Password (user reinsert the password to confirm his intentions)
+* Password (user reinsert the password to confirm his intentions) * (mandatory if not admin)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
