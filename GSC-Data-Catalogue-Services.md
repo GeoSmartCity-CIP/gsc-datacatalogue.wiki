@@ -250,6 +250,7 @@ actionName: listrole
 Request expected parameters are:
 * Organization
 * Rolename (optional, if not present, all Roles of organization are returned, otherwise return all Roles that match substring rolename) 
+* includeadminrecords (optional. Can be true or false. If true search will include admin roles. those roles have no organization linked to them).
 
 Response is a JSON with Roles list, each Role contain also users list:
 {roles:[{idrole:value,name:value,description:value,users:[{iduser:value,username:value},{iduser:value,username:value}]},{idrole:value,name:value,description:value,users:[]},{idrole:value,name:value,description:value,users:[{iduser:value,username:value}]}….]}
