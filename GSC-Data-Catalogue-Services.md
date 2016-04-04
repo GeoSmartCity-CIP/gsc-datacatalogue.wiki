@@ -333,6 +333,7 @@ actionName: listfunc
 Request JSON expected parameters are:
 * Organization
 * FunctionName (optional, if not present, all functions of organization are returned, otherwise return all functions that match substring)
+* includeadminrecords (optional. Can be true or false. If true search will include admin functions. those roles have no organization linked to them).
 
 Response is a JSON with functions list:
 {functions:[{idfunction:value,name:value,description:value},{idfunction:value,name:value,description:value},{idfunction:value,name:value,description:value}….]}
