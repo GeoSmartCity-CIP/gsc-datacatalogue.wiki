@@ -765,6 +765,7 @@ Request expected parameters are:
 * Applicationname
 * Organization
 * Description
+* Geoserver params (optional, used to connect to geoserver, format: geoserver:{url:value,username:value,password:value})
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -781,11 +782,12 @@ Request JSON expected parameters are:
 * IdApplication
 * Applicationname
 * Organization
+* Geoserver params (optional, used to connect to geoserver, format: geoserver:{url:value,username:value,password:value})
 * List of layers
 * List of groups
 
 For example:
-{idapplication:value,applicationname:value,layers:[{idlayer:value},{idlayer:value}…],groups:[{idgroup:value},{idgroup:value}…]}
+{idapplication:value,applicationname:value,geoserver:{url:value,username:value,password:value},layers:[{idlayer:value},{idlayer:value}…],groups:[{idgroup:value},{idgroup:value}…]}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
