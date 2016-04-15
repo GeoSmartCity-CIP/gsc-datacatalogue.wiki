@@ -6,10 +6,10 @@ Services in **bold** have been already completed and ready to be integrated.
 
 The sets of services are:
 * User services
-* Organization services 
-* Roles services 
-* Functions services
-* Permissions services
+* **Organization services** 
+* **Roles services** 
+* **Functions services**
+* **Permissions services**
 * **Datasource services** 
 * **Dataset services** 
 * **Layer services** 
