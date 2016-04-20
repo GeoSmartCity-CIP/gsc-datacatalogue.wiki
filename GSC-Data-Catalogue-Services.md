@@ -166,6 +166,19 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
 
+## 2.9 List user
+
+actionName: listuser
+
+Request json expected parameters are:
+* idorganization
+
+Response is a list of JSON objects containing the following parameters:
+* id
+* email
+* username
+
+
 # 3 Organization services
 
 ## 3.1	Create
