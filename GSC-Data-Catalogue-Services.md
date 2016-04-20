@@ -676,6 +676,8 @@ Request JSON expected parameters are:
 * Description
 * MetadataFile (optional)
 * SLD (optional)
+* SRS (optional - if this is not configured, application's SRS will be used instead)
+
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
