@@ -766,6 +766,31 @@ Request expected parameters are:
 * Organization
 * Description
 * Geoserver params (optional, used to connect to geoserver, format: geoserver:{url:value,username:value,password:value})
+* SRS (optional)
+* uri (optional)
+
+Example of an application that can publish on geoserver:
+>{
+>	"srs": "EPSG:3763",
+>	"groups": [{
+>		"idgroup": "179"
+>	}],
+>	"layers": [{
+>		"idlayer": "154"
+>	},
+>	{
+>		"idlayer": "155"
+>	}],
+>	"geoserver": {
+>		"url": "http://hub.geosmartcity.eu/geoserver/",
+>		"password": "password",
+>		"username": "user"
+>	},
+>	"organization": "674",
+>	"idapplication": "43",
+>	"applicationname": "ApplicationTestPublish",
+>	"uri": "http://test.sinergis.it"
+>}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -783,11 +808,33 @@ Request JSON expected parameters are:
 * Applicationname
 * Organization
 * Geoserver params (optional, used to connect to geoserver, format: geoserver:{url:value,username:value,password:value})
+* SRS (optional)
+* uri (optional)
 * List of layers
 * List of groups
 
-For example:
-{idapplication:value,applicationname:value,geoserver:{url:value,username:value,password:value},layers:[{idlayer:value},{idlayer:value}…],groups:[{idgroup:value},{idgroup:value}…]}
+Example of an application that can publish on geoserver:
+>{
+>	"srs": "EPSG:3763",
+>	"groups": [{
+>		"idgroup": "179"
+>	}],
+>	"layers": [{
+>		"idlayer": "154"
+>	},
+>	{
+>		"idlayer": "155"
+>	}],
+>	"geoserver": {
+>		"url": "http://hub.geosmartcity.eu/geoserver/",
+>		"password": "password",
+>		"username": "user"
+>	},
+>	"organization": "674",
+>	"idapplication": "43",
+>	"applicationname": "ApplicationTestPublish",
+>	"uri": "http://test.sinergis.it"
+>}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
