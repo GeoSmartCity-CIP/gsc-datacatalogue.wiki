@@ -827,8 +827,8 @@ Request JSON expected parameters are:
 * Geoserver params (optional, used to connect to geoserver, format: geoserver:{url:value,username:value,password:value})
 * SRS (optional)
 * uri (optional)
-* List of layers
-* List of groups
+* List of layers (mandatory but it can be empty)
+* List of groups (mandatory but it can be empty)
 
 Example of an application that can publish on geoserver:
 >{
