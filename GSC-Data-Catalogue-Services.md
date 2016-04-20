@@ -5,16 +5,16 @@ Each paragraph describes a specific set of services.
 Services in **bold** have been already completed and ready to be integrated.
 
 The sets of services are:
-* User services
-* **Organization services** 
-* **Roles services** 
-* **Functions services**
-* **Permissions services**
-* **Datasource services** 
-* **Dataset services** 
-* **Layer services** 
-* **Group layer services**
-* **Application services** 
+* [User services](https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#2-user-services)
+* [**Organization services** ](https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#3-organization-services)
+* **Roles services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#4-roles-services)
+* **Functions services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#5-functions-services)
+* **Permissions services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#6-permissions-services)
+* **Datasource services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#7-datasource-services)
+* **Dataset services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#8-dataset-services)
+* **Layer services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#9-layer-services)
+* **Group layer services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#10-group-layer-services)
+* **Application services**(https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#11-application-services)
 
 For all services, we show only expected parameter not full JSON. Parameters will be translate in JSON as:
 {param1:’’, param2:’’, …}
