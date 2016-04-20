@@ -405,8 +405,15 @@ Request JSON expected parameters are:
 * Username (optional)
 * Password (optional)
 * Ipaddress (optional)
+* database (optional)
 * Port (optional)
 * Path (optional)
+
+Example: datasource shape
+> {"path": "/opt/shapes/edifici", "type": "SHAPE", "updated": "2013-10-21T13:28:06.419Z", "description": "SHAPE file", "organization": 665, "datasourcename": "datasourcename"}
+
+Example: datasource postgis
+> {"url": "gsm-db.nco.inet", "port": "5432", "type": "POSTGIS", "schema": "schemaDB", "updated": "2013-10-21T13:28:06.419Z", "database": "nameDB", "password": "passwdDB", "username": "userDB", "description": "Postgis test", "organization": "665", "datasourcename": "datasourcename"}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -427,9 +434,16 @@ Request expected parameters are:
 * Url (optional)
 * Username (optional)
 * Password (optional)
+* database (optional)
 * Ipaddress (optional)
 * Port (optional)
 * Path (optional)
+
+Example: datasource shape
+> {"path": "/opt/shapes/edifici", "type": "SHAPE", "updated": "2013-10-21T13:28:06.419Z", "description": "SHAPE file", "organization": 665, "datasourcename": "datasourcename"}
+
+Example: datasource postgis
+> {"url": "gsm-db.nco.inet", "port": "5432", "type": "POSTGIS", "schema": "schemaDB", "updated": "2013-10-21T13:28:06.419Z", "database": "nameDB", "password": "passwdDB", "username": "userDB", "description": "Postgis test", "organization": "665", "datasourcename": "datasourcename"}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -451,7 +465,7 @@ Response is a JSON with parameters:
 actionName: listdatasrc
 
 Request JSON expected parameters are:
-* Organization (optional, use it only when we search for datasource name.)
+* Organization (optional)
 * Datasourcename (optional, if not present, all datasource are returned, otherwise return all datasource that match substring)
 * Detail (optional, true,false. If true all datasource data will be return. If omitted, default value will be false) 
 * IdDatasource (optional, use it instead of previous three params to identify a single datasource)
@@ -644,6 +658,7 @@ Request JSON expected parameters are:
 * Description
 * MetadataFile (optional)
 * SLD (optional)
+* SRS (optional - if this is not configured, application's SRS will be used instead)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
