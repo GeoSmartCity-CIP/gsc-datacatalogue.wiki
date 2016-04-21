@@ -5,7 +5,7 @@ Each paragraph describes a specific set of services.
 Services in **bold** have been already completed and ready to be integrated.
 
 The sets of services are:
-* [User services](https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#2-user-services)
+* [**User services**](https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#2-user-services)
 * [**Organization services**](https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#3-organization-services)
 * [**Roles services**](https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#4-roles-services)
 * [**Functions services**](https://github.com/GeoSmartCity-CIP/gsc-datacatalogue/wiki/GSC-Data-Catalogue-Services#5-functions-services)
