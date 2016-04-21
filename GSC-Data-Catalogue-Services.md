@@ -606,6 +606,7 @@ actionName: listdataset
 Request JSON expected parameters are:
 * IdDatasource (optional)
 * Datasetname (optional, if not present, all dataset of datasource are returned, otherwise return all dataset that match substring) 
+* idorganization (optional)
 * IdDataset (optional, use this instead of previous params to search dataset by id)
 
 Response is a JSON with dataset list:
@@ -714,6 +715,7 @@ actionName: listlyr
 Request JSON expected parameters are:
 * IdDataset (optional)
 * Layername (optional, if not present, all layers are returned, otherwise return all layers that match substring) 
+* idorganization (optional)
 * IdLayer (optiona, use this instead o previous params to search layer by id)
 
 Response is a JSON with layers list:
