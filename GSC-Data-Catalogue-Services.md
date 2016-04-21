@@ -221,7 +221,8 @@ Response is a JSON with parameters:
 actionName: listorg
 
 Request json expected parameters are:
-* Organizationname (optional, if not present, all Organization are returned, otherwise return all Organization that match substring) 
+* id (optional, if present we return only the organization with this specific id)
+* Organizationname (optional, if not present (and also id is not present), all Organization are returned, otherwise return all Organization that match substring) 
 
 Response is a JSON with Organization list, each Organization contain also users list:
 {organizations:[{id:value,name:value,description:value},{id:value,name:value,description:value}….]}
