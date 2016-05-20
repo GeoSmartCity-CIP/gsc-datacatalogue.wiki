@@ -504,8 +504,7 @@ Request JSON expected parameters are:
 * Filename
 * RemoteRelativePath
 
-
-* File is the other parameter to upload on post.
+File is the other parameter to upload on post.
 
 Response is a JSON with parameters:
 * Status (Error, Done)
