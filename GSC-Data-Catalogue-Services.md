@@ -500,9 +500,12 @@ Upload the file in a specific path of remote server
 actionName: uploadfile
 
 Request JSON expected parameters are:
+* Organization
 * Filename
-* RemotePath
-* File
+* RemoteRelativePath
+
+
+* File is the other parameter to upload on post.
 
 Response is a JSON with parameters:
 * Status (Error, Done)
