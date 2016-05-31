@@ -822,6 +822,7 @@ Request expected parameters are:
 * Description
 * Geoserver params (optional, used to connect to geoserver, format: geoserver:{url:value,username:value,password:value})
 * SRS (optional)
+* maxextent (optional) that contain the following elements: top, bottom, right, left.
 * uri (optional)
 
 Example of an application that can publish on geoserver:
@@ -844,7 +845,13 @@ Example of an application that can publish on geoserver:
 >	"organization": "674",
 >	"idapplication": "43",
 >	"applicationname": "ApplicationTestPublish",
->	"uri": "http://test.sinergis.it"
+>	"uri": "http://test.sinergis.it",
+>       "maxextent": {
+>             "top": 4959037.1, 
+>             "left": 1618217.15, 
+>             "right": 1640640.87, 
+>             "bottom": 4942861.25
+>       },
 >}
 
 Response is a JSON with parameters:
