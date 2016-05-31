@@ -368,10 +368,29 @@ actionName: assignperm
 
 Request JSON expected parameters are:
 * IdRole
-* functions that contains iFunction and idLayer (optional)
+* functions that contains idFunction and idLayer and/or idApplication (both idLayer and idApplication are optional)
+
 
 For example:
-{idrole:value,name:value,functions:[{idfunction:value},{idfunction:value,idlayer:value}…]}
+{
+    "idrole": value,
+    "name": "value",
+    "functions": [
+        {
+            "idfunction": value
+        },
+        {
+            "idfunction": value,
+            "idlayer": value
+        },
+        {
+            "idfunction": value,
+            "idapplication": value
+        },
+        ...
+    ]
+}
+
 Response is a JSON with parameters:
 * Status (Error, Done)
 * Description
