@@ -372,24 +372,25 @@ Request JSON expected parameters are:
 
 
 For example:
-{
-    "idrole": value,
-    "name": "value",
-    "functions": [
-        {
-            "idfunction": value
-        },
-        {
-            "idfunction": value,
-            "idlayer": value
-        },
-        {
-            "idfunction": value,
-            "idapplication": value
-        },
-        ...
-    ]
-}
+
+>{
+>    "idrole": value,
+>    "name": "value",
+>    "functions": [
+>        {
+>            "idfunction": value
+>        },
+>        {
+>            "idfunction": value,
+>            "idlayer": value
+>        },
+>        {
+>            "idfunction": value,
+>            "idapplication": value
+>        },
+>        ...
+>    ]
+>}
 
 Response is a JSON with parameters:
 * Status (Error, Done)
