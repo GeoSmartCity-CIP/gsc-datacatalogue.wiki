@@ -696,6 +696,9 @@ Request JSON expected parameters are:
 * MetadataFile (optional)
 * SLD (optional)
 * SRS (optional - if this is not configured, application's SRS will be used instead)
+* queryable (oprional, specifies if the layer can be queried for information. False by default)
+* basic (optional, specifies if the layer is a base layer. False by default)
+* overviewlayer (optional, specifies if the layer will be used for an overview map purpose. False by default)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
