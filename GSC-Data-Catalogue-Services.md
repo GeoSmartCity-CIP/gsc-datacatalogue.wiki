@@ -935,12 +935,12 @@ Response is a JSON with parameters:
 * Status (Error, Done)
 
 ## 11.6	GetConfiguration
-Create a JSON with application structures useful to clients (for example GeoAdmin, CTW5).
+Create a JSON with application structures useful to clients (for example GeoAdmin, CTW5). Retrieves all the application elements linked to the specified user through his/her permissions. Each of those application contain information about its layers.
 
 actionName: getconfiguration
 
 Request JSON  expected parameters are:
-* IdApplication
+* IdUser
 
 Response is a JSON with a structure useful to clients:
 
