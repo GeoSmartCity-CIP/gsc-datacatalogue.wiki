@@ -696,9 +696,6 @@ Request JSON expected parameters are:
 * MetadataFile (optional)
 * SLD (optional)
 * SRS (optional - if this is not configured, application's SRS will be used instead)
-* queryable (oprional, specifies if the layer can be queried for information. False by default)
-* basic (optional, specifies if the layer is a base layer. False by default)
-* overviewlayer (optional, specifies if the layer will be used for an overview map purpose. False by default)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -717,9 +714,6 @@ Request JSON expected parameters are:
 * MetadataFile (optional)
 * SLD (optional)
 * SRS (optional - if this is not configured, application's SRS will be used instead)
-* queryable (oprional, specifies if the layer can be queried for information. False by default)
-* basic (optional, specifies if the layer is a base layer. False by default)
-* overviewlayer (optional, specifies if the layer will be used for an overview map purpose. False by default)
 
 Response is a JSON with parameters:
 * Status (Error, Done)
@@ -831,6 +825,7 @@ Request expected parameters are:
 * maxextent (optional) that contain the following elements: top, bottom, right, left.
 * uri (optional)
 
+
 Example of an application that can publish on geoserver:
 >{
 >	"srs": "EPSG:3763",
@@ -879,7 +874,11 @@ Request JSON expected parameters are:
 * SRS (optional)
 * maxextent (optional) that contain the following elements: top, bottom, right, left.
 * uri (optional)
-* List of layers (mandatory but it can be empty)
+* List of layers (mandatory but it can be empty). Each specified element has to contain the layer id, and may contain additional properties such as:
+** queryable (optional, specifies if the layer can be queried for information. False by default)
+** basic (optional, specifies if the layer is a base layer. False by default)
+** overviewlayer (optional, specifies if the layer will be used for an overview map purpose. False by default)
+** any other layer property that needs to be specified within that application
 * List of groups (mandatory but it can be empty)
 
 Example of an application that can publish on geoserver:
@@ -889,7 +888,9 @@ Example of an application that can publish on geoserver:
 >		"idgroup": "179"
 >	}],
 >	"layers": [{
->		"idlayer": "154"
+>		"idlayer": "154",
+>               "queryable":true,
+>               ......
 >	},
 >	{
 >		"idlayer": "155"
