@@ -368,8 +368,7 @@ actionName: assignperm
 
 Request JSON expected parameters are:
 * IdRole
-* functions that contains idFunction and idLayer and/or idApplication (both idLayer and idApplication are optional)
-
+* functions that contains idFunction and idLayer and/or idApplication (both idLayer and idApplication are optional).
 
 For example:
 
@@ -391,6 +390,20 @@ For example:
 >        ...
 >    ]
 >}
+
+Some useful functions that have been already inserted handle the map visibility and the default map choice for a certain role. Those connections come into play when using the getConfiguration service.
+Map visibility function (id = 187). Any application not having this permission is not included in the output. 
+Default map function (id = 188). Any application having this permission is labeled with "defaultMap":true in the output.
+
+e.g. (Users with roleId = 83 are allowed to see the application having applicationid = 1)
+>    ...
+>    "idrole": 83,
+>    "functions": [
+>        {
+>            "idfunction": 187,
+>            "idapplication": 1
+>        }, ...
+>    ] ...
 
 Response is a JSON with parameters:
 * Status (Error, Done)
