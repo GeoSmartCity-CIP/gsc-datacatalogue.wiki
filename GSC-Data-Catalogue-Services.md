@@ -1,6 +1,6 @@
 # 1 Introduction
 This document lists the services to create and show the JSON used for request and response.
-Each paragraph describes a specific set of services.
+Each paragraph describes a specific setq of services.
 
 Services in **bold** have been already completed and ready to be integrated.
 
@@ -875,10 +875,10 @@ Request JSON expected parameters are:
 * maxextent (optional) that contain the following elements: top, bottom, right, left.
 * uri (optional)
 * List of layers (mandatory but it can be empty). Each specified element has to contain the layer id, and may contain additional properties such as:
-** queryable (optional, specifies if the layer can be queried for information. False by default)
-** basic (optional, specifies if the layer is a base layer. False by default)
-** overviewlayer (optional, specifies if the layer will be used for an overview map purpose. False by default)
-** any other layer property that needs to be specified within that application
+- queryable (optional, specifies if the layer can be queried for information. False by default)
+- basic (optional, specifies if the layer is a base layer. False by default)
+- overviewlayer (optional, specifies if the layer will be used for an overview map purpose. False by default)
+- any other layer property that needs to be specified within that application
 * List of groups (mandatory but it can be empty)
 
 Example of an application that can publish on geoserver:
