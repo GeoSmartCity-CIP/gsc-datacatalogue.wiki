@@ -591,6 +591,7 @@ For remote data, a Cron service will be update data, downloading files in our fi
 ## 8.1	Create
 actionName: createdataset
 
+
 Request JSON expected parameters are:
 * Datasetname
 * RealName (filename, etc)
@@ -599,6 +600,8 @@ Request JSON expected parameters are:
 * ToBeIngested (optional)
 * RefreshInterval (optional)
 * Url (optional)
+
+Note: if the user wants to download the corresponding shapefiles during the dataset creation, he/she will need to use 'auto_update' as the realname. The actual file name will be taken as specified in the URL parameter which is mandatory in this scenario.
 
 Response is a JSON with parameters:
 * Status (Error, Done)
