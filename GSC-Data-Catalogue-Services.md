@@ -682,18 +682,17 @@ Response is a JSON with parameters:
 * Description
 * Request
 
-## 8.7	Create/Update Cron download service
-Create a Cron service to download data from datasource for specific dataset
+## 8.7	Cron download service
 
-actionName: createcron
+When the application is started a background cron scheduler is created. 
+This scheduler will create a task that will download the (shape) files from a remote location to a local directory.
+The scheduler task runtimes can be configured by changing the property 'cronpattern' in the 'configuration.properties' file before starting the application itself. For more information about cron patterns visit http://www.sauronsoftware.it/projects/cron4j/api/it/sauronsoftware/cron4j/SchedulingPattern.html
 
-Request JSON expected parameters are:
-* IdDataset
-
-Response is a JSON with parameters:
-* Status (Error, Done)
-* Description
-* Request
+When the task starts it will check all the dataset elements that have the 'tobeingested' parameter set to true and 
+that satisfly the following expression:
+'refreshinterval' + 'lastupdated' > [current time]
+where lastupdated is the last time this dataset has been updated, and refresh interval is an integer representing the number of hours that need to pass before the dataset checks for further updates. They both are dataset optional parameters.
+For each dataset found this way the task will then download a zip file, and will extract all the contained files. The zip is downloaded from the provided 'url' parameter, also specified in the dataset element.
 
 # 9 Layer services
 
