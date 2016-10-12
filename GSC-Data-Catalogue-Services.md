@@ -295,10 +295,9 @@ Response is a JSON with parameters:
 Functions are all possible elements that can be accessed/limited to user. 
 For examples see or not see a button in a client application, call a specific service etc, admin functionality, etc.
 
-Three possible functions categories: application, data catalogue, layers. 
+Two possible functions categories: application, data catalogue. 
 * Application functions will be use by client applications.
 * Data catalogue functions will be use to access data catalogue sections and activate specific functionality
-* Layers functions will be use to access specific action on layer, for example (read, write…)
 
 ## 5.1	Create
 actionName: createfunc
