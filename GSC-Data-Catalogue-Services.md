@@ -797,6 +797,20 @@ Response is a JSON with parameters:
 * Description
 * Request
 
+## 10.1	Update
+actionName: updategrp
+
+Request JSON expected parameters are:
+* idgroup
+* Groupname
+* Organization
+* Description
+
+Response is a JSON with parameters:
+* Status (Error, Done)
+* Description
+* Request
+
 ## 10.3	Delete
 actionName: deletegrp
 
