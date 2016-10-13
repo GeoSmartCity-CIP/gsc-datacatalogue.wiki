@@ -797,7 +797,7 @@ Response is a JSON with parameters:
 * Description
 * Request
 
-## 10.1	Update
+## 10.3	Update
 actionName: updategrp
 
 Request JSON expected parameters are:
@@ -811,7 +811,7 @@ Response is a JSON with parameters:
 * Description
 * Request
 
-## 10.3	Delete
+## 10.4	Delete
 actionName: deletegrp
 
 Request JSON expected parameters are:
@@ -822,7 +822,7 @@ Response is a JSON with parameters:
 * Description
 * Request
 
-## 10.4	Search/List
+## 10.5	Search/List
 actionName: listgrp
 
 Request JSON expected parameters are:
