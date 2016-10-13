@@ -362,6 +362,7 @@ Permissions are the link between roles and functions.
 
 ## 6.1	Assign/remove permission to role (Only admin)
 Add or remove functions permitted to a role.
+Only one permission record for role.
 
 actionName: assignperm
 
@@ -416,7 +417,7 @@ Request JSON expected parameters are:
 * idRole
 
 Response is a JSON with functions list and where is present also layername:
-{functions:[{idfunction:value,name:value,description:value},{idfunction:value,name:value,description:value },{idfunction:value,name:value,description:value,idlayer:value,layername:value}….]}
+{idrole:value,idpermission:value,functions:[{idfunction:value,name:value,description:value},{idfunction:value,name:value,description:value },{idfunction:value,name:value,description:value,idlayer:value,layername:value}….]}
 
 Or a JSON with error status same in other services with parameters:
 * Status (Error)
