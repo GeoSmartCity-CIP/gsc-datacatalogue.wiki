@@ -546,7 +546,7 @@ Response is a JSON with parameters:
 * Description
 * Request
 
-## 7.6	Publish on CKAN
+## 7.6	Publish on CKAN (**Deprecated. We will use CKAN API to publish on CKAN)**
 For some type of datasource it’s possible publish it on CKAN.
 
 actionName: pubtockan
